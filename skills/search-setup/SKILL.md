@@ -5,7 +5,7 @@ description: Set up a website so search engines find it (Google Search Console, 
 
 # Search setup
 
-Every site on its own domain gets this at launch. Do the steps in order: Bing copies what Google already has, and IndexNow needs a working sitemap. Last done for all of Kyle's sites on 2026-11-16 (kylepace.net, kylepace.dev, henwood.app, seattlegrocery.deals, findish.now). findish.now became recipeaha.com (Recipe Aha!) on 2026-11-29, and recipeaha.com isn't set up yet.
+Every site on its own domain gets this at launch. Do the steps in order: Bing copies what Google already has, and IndexNow needs a working sitemap. Last done for all of Kyle's sites on 2026-11-16 (kylepace.net, kylepace.dev, henwood.app, seattlegrocery.deals, findish.now). findish.now became recipeaha.com (Recipe Aha!) on 2026-11-29: its Search Console domain property, sitemap and IndexNow workflow are done; Bing still needs it imported from Search Console.
 
 ## 1. Sitemap and robots.txt
 
@@ -16,7 +16,7 @@ Every site on its own domain gets this at launch. Do the steps in order: Bing co
 ## 2. Google Search Console
 
 1. Go to <https://search.google.com/search-console/welcome>, choose **Add a website**, then **Domain**, and enter the bare domain (`recipeaha.com`). Use a domain property, not a URL prefix.
-2. Verifying adds a DNS record, so ask Kyle first. Pick **Any DNS provider** and **TXT** (skip the "sign in to Cloudflare" option, which grants Google access to the DNS account). Add the TXT record at the root (`@`) where the domain's DNS lives: Cloudflare for kylepace.net, kylepace.dev and findish.now; Porkbun for seattlegrocery.deals. Check it's live with `dig +short TXT <domain> @1.1.1.1`, then click **Verify**. Leave the record in place, or the property loses verification.
+2. Verifying adds a DNS record, so ask Kyle first. Pick **Any DNS provider** and **TXT** (skip the "sign in to Cloudflare" option, which grants Google access to the DNS account). Add the TXT record at the root (`@`) where the domain's DNS lives: Cloudflare for kylepace.net, kylepace.dev, findish.now and recipeaha.com; Porkbun for seattlegrocery.deals. Check it's live with `dig +short TXT <domain> @1.1.1.1`, then click **Verify**. Leave the record in place, or the property loses verification.
 3. Open **Sitemaps** (`https://search.google.com/search-console/sitemaps?resource_id=sc-domain:<domain>`) and submit the **full** sitemap URL. Domain properties reject a bare path like `sitemap.xml`.
 4. Check the sitemap row says **Success** with the right page count. A day or two later the Overview fills in. After about a week, check the **Pages** report and fix anything it couldn't crawl.
 
